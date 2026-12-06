@@ -139,7 +139,7 @@ One channel. The analog front end is set by a few GPIOs and two PWM/DAC levels; 
 | ADC data | PB0–PB7 | DMA reads the port's input register (GPIOB IDT, 0x40010C08) byte by byte |
 | ADC clock | PA7 | TMR3 channel 2, PWM 50 %; TMR3 also requests the DMA transfers |
 | Gain select | PC4 (bit 0), PA3 (bit 1), PA6 (bit 2) | see the ranges below |
-| Attenuator relay | PC5, PC6, PC7, PC8 | latching relay on an H-bridge, see below |
+| Attenuator relay | PC5, PC6, PC7, PC8 | Hongfa HFD4/2.4-LS, latching, on an H-bridge, see below |
 | Coupling | PB10 | high = DC, low = AC |
 | Zero line (offset) | PD12 | TMR4 channel 1, PWM at 20 kHz with 6000 steps, filtered to a voltage |
 | Trigger level | PA4 | DAC1, 12 bits |
@@ -160,10 +160,11 @@ zero code is about 134 to 138 depending on the range. The ranges below 200 mV/di
 PC5 = 0, PC6 = 0, PC7 = 1, PC8 = 1. Pulse it (30 ms was enough), then return to rest. **Never** set PC5 = 0 with PC6 = 1, or
 PC7 = 0 with PC8 = 1: that shorts a half of the bridge.
 
-The only relay seen in the photos *(photo)* is a Hongfa **HFD4/2.4-LS** (latching, 2.4 V coil) on an H-bridge of SOT-23
-transistors marked `Y1` and `Y2` (SS8050 NPN and SS8550 PNP by the common markings). It sits beside the multimeter's VΩHz
-and COM sockets, at the other end of the board from the BNC socket and its shield can. Whether it is the scope's attenuator on
-PC5–PC8, or the scope's relay is under a shield, is not known: see [Open questions](#open-questions).
+The relay is a Hongfa **HFD4/2.4-LS** (latching, 2.4 V coil) *(photo)* on an H-bridge of SOT-23 transistors marked `Y1`
+and `Y2` (SS8050 NPN and SS8550 PNP by the common markings). It sits beside the multimeter's VΩHz and COM sockets, at the
+other end of the board from the BNC socket and its shield can. On the second unit, running this port, it clicks when the
+scope steps between 200 mV and 500 mV per division, the step where the relay position changes: it is the scope's attenuator.
+Continuity from PC5–PC8 to its transistors was not checked.
 
 **Relay pulse and the ADC.** At more than 24 MS/s the MS9280 could stay at one code after a relay pulse. `relay()` in
 [`drivers/scope.c`](drivers/scope.c) therefore stops the ADC clock during the pulse and runs it at 8 MHz for 1 ms before the
@@ -243,9 +244,6 @@ what it sends and presses its keys.
 
 Pin numbers below assume the LQFP100 pin-out of the STM32F103V, which the AT32F403AV shares *(assumed)*.
 
-- **Which relay is the scope's attenuator.** Touch or listen to the HFD4 beside the multimeter's sockets while the scope
-  steps from 200 mV to 500 mV per division, or check continuity from pins 34, 63, 64, 65 (PC5–PC8) to the base resistors
-  of its `Y1`/`Y2` transistors.
 - **Why the ADC sticks after a relay pulse.** Watch the front end's supplies (the transformer's outputs and the regulator
   by it) during a range change. If they dip, a shorter pulse than 30 ms (within the HFD4 data sheet's minimum) may do without
   the workaround.
