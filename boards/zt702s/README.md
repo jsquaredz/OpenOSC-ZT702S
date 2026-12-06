@@ -126,6 +126,9 @@ station, and Bluetooth LE worked. The four pads beside the battery holder are ma
 > **V is not 3.3 V.** That user measured **4.15 V** between V and G with the meter on, probably the battery's voltage (up to
 > 4.2 V when full). Do not connect V to the SuperMini's 3.3 V pin: connect it to its **5V** input, which goes through the
 > module's regulator, and leave 3.3 V unconnected. Measure your own unit first: this is one meter and one module.
+>
+> V is switched with the meter: on a second unit it read 0 V with the meter off, so a module on it does not drain the
+> battery while the meter is off.
 
 | ESP32-C3 SuperMini | ZT-702S pad | MCU pin | |
 | --- | --- | --- | --- |

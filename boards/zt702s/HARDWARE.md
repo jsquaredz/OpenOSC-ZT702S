@@ -227,7 +227,7 @@ what it sends and presses its keys.
 
 | Pin | Use |
 | --- | --- |
-| PA13, PA14 | SWDIO, SWCLK, on the pads S (PA14) and D (PA13) beside the battery holder, with G (ground) and V. A user ran an ESP32-C3 module wired that way, and measured 4.15 V on V with the meter on, probably the battery voltage, not 3.3 V *(reported by a user, [#402](https://github.com/bve/OpenOSC/issues/402))*. This port runs the wireless module's UART on PA13/PA14, paced by TMR7 and DMA. |
+| PA13, PA14 | SWDIO, SWCLK, on the pads S (PA14) and D (PA13) beside the battery holder, with G (ground) and V. A user ran an ESP32-C3 module wired that way, and measured 4.15 V on V with the meter on, probably the battery voltage, not 3.3 V *(reported by a user, [#402](https://github.com/bve/OpenOSC/issues/402))*. On a second unit V reads 0 V with the meter switched off: it is switched with the device's supply, so a module on it is off with the device and does not drain the cell. This port runs the wireless module's UART on PA13/PA14, paced by TMR7 and DMA. |
 | PC1, PC2, PC3 | Inputs read once at start by the stock firmware, presumably a board variant ID; this device reads 7 without pull *(from the stock firmware)*. Beside the BNC shield are three footprints marked `0`, `1`, `2`, not all of them fitted *(photo)*: perhaps these straps, perhaps the gain select's three lines (PC4, PA3, PA6). |
 | PC10, PC15 | Inputs, read high; no use found |
 | ADC1 channel 16 | The MCU's internal temperature sensor (used for the device temperature in Device info) |
@@ -247,8 +247,6 @@ Pin numbers below assume the LQFP100 pin-out of the STM32F103V, which the AT32F4
 - **Why the ADC sticks after a relay pulse.** Watch the front end's supplies (the transformer's outputs and the regulator
   by it) during a range change. If they dip, a shorter pulse than 30 ms (within the HFD4 data sheet's minimum) may do without
   the workaround.
-- **Where V comes from**: the battery directly or a switched rail. Measure V against G with the device switched off: if it
-  still shows the cell's voltage, a module on V stays powered and drains the cell while the device is off.
 - **What the `0 1 2` footprints by the BNC are**: continuity from pins 16–18 (PC1–PC3) or 33, 26, 31 (PC4, PA3, PA6).
 - What PB11 (pin 48) and PC9 (pin 66) switch: continuity to the display's 40-way connector would show whether they belong
   to it. And PB15's second configuration.
